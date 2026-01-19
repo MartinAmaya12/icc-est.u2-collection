@@ -1,63 +1,79 @@
 package structures.sets;
+
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.TreeSet;
 import models.Person;
+
 public class Sets {
-    public Set<String> construirHashSet(){
+    public Sets() {
+
+    }
+
+    public Set<String> construirHashSet() {
         Set<String> hashSet = new HashSet<>(); 
-        hashSet.add("A");
+        hashSet.add("A"); 
         hashSet.add("B");
         hashSet.add("C");
+        hashSet.add("A");
         hashSet.add("D");
-        hashSet.add("E");
+        // Devolver hashSet
         return hashSet;
     }
 
-    public Set<String> contruirLinkedHashSet(){
-        Set<String> linkedHashSet = new LinkedHashSet<>();
-        linkedHashSet.add("A");
-        linkedHashSet.add("B");
-        linkedHashSet.add("C");
-        linkedHashSet.add("D");
-        linkedHashSet.add("E");
-        return linkedHashSet;
+    public Set<String> construirLinkedHashSet() {
+        Set<String> linkedhashSet = new LinkedHashSet<>(); 
+        linkedhashSet.add("A"); 
+        linkedhashSet.add("B");
+        linkedhashSet.add("C");
+        linkedhashSet.add("A");
+        linkedhashSet.add("D");
+        // Devolver hashSet
+        return linkedhashSet;
     }
 
-    public Set<String> construirTreSet(){
+    public Set<String> construirTreeSet() {
         Set<String> treeSet = new TreeSet<>();
         treeSet.add("D");
         treeSet.add("A");
-        treeSet.add("A");
+        treeSet.add("E");
+        treeSet.add("I");
         treeSet.add("O");
-        treeSet.add("A");
-
+        treeSet.add("B");
+        treeSet.add("a");
         return treeSet;
     }
 
-    public Set<String> construirTreeSetComparador(){
-        Set<String> treeSetComparador = new TreeSet<>();
-        treeSetComparador.add("D");
-        treeSetComparador.add("A");
-        treeSetComparador.add("A");
-        treeSetComparador.add("E");
-        treeSetComparador.add("I");
-        treeSetComparador.add("O");
+    public Set<String> construirTreeSetConComparador() {
+        Set<String> treeSetConComparador = new TreeSet<>((pal1, pal2) -> pal1.compareToIgnoreCase(pal2));
+        treeSetConComparador.add("D");
+        treeSetConComparador.add("A");
+        treeSetConComparador.add("A");
+        treeSetConComparador.add("E");
+        treeSetConComparador.add("I");
+        treeSetConComparador.add("O");
+        treeSetConComparador.add("B");
         System.out.println("a");
-        return treeSetComparador;
+        return treeSetConComparador;
     }
 
-    public Set<Person> construirTreeSetPerson(){
-        Set<Person> treeSetPerson = new TreeSet<>((p1,p2) -> {
-            return p1.getName().compareTo(p2.getName());
-            
+    public Set<Person> construirTreeSetConPerson() {
+        Set<Person> treeSetPerson = new TreeSet<>((pal1, pal2) -> {
+
+            int comName = pal2.getName().compareTo(pal1.getName());
+            if (comName != 0) {
+                return comName;
+            }
+            int comAge = Integer.compare(pal2.getAge(), pal1.getAge());
+            return comAge;
         });
         treeSetPerson.add(new Person("Carlos", 23));
         treeSetPerson.add(new Person("Ana", 30));
         treeSetPerson.add(new Person("Luis", 18));
         treeSetPerson.add(new Person("Ana", 20));
+        treeSetPerson.add(new Person("Andres", 23));
+        treeSetPerson.add(new Person("Luis", 18));
         return treeSetPerson;
-
     }
 }
